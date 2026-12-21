@@ -1,0 +1,13 @@
+﻿# Ignore large video inputs (sample.mp4 is 111.5 MB, over GitHub's 100 MB limit)
+*.mp4
+
+# Ignore generated HLS playlists and video segments
+mini-video-streaming/output/
+*.ts
+*.m3u8
+
+# Python & OS junk
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

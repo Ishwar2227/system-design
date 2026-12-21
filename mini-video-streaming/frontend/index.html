@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini HLS Video Streaming Lab</title>
+    <link rel="stylesheet" href="/style.css" />
+    <!-- HLS.js library for Adaptive Bitrate Streaming in browsers without native HLS -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <span class="badge">HLS + Adaptive Bitrate Streaming</span>
+          <h1>Mini Video Streaming Lab</h1>
+          <p class="subtitle">
+            Watch how a browser fetches <code>master.m3u8</code>, selects a quality tier,
+            and adapts live as your network speed changes.
+          </p>
+        </div>
+      </header>
+
+      <section class="player-grid">
+        <!-- Left: Video Player & Controls -->
+        <div class="card player-card">
+          <div class="video-wrapper">
+            <video id="videoPlayer" controls playsinline></video>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-group">
+              <label for="qualitySelect">Quality Selector</label>
+              <select id="qualitySelect" disabled>
+                <option value="-1">Loading qualities...</option>
+              </select>
+            </div>
+
+            <div class="control-group actions">
+              <button id="reloadBtn" type="button">Reload Stream</button>
+              <button id="clearLogBtn" type="button" class="secondary">Clear Log</button>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-label">Playback Status</span>
+              <strong id="statusValue" class="metric-value">Initializing...</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Active Quality</span>
+              <strong id="qualityValue" class="metric-value">--</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Est. Bandwidth</span>
+              <strong id="bandwidthValue" class="metric-value">--</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Buffer Ahead</span>
+              <strong id="bufferValue" class="metric-value">0.0 s</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Segment & ABR Activity Log -->
+        <aside class="card log-card">
+          <div class="log-header">
+            <h2>Live Streaming Activity</h2>
+            <span id="modePill" class="pill">Mode: Auto (ABR)</span>
+          </div>
+          <p class="log-hint">
+            Open Chrome DevTools → <strong>Network</strong> → change throttling
+            (e.g., <em>Slow 3G</em> / <em>Fast 3G</em> / <em>No throttling</em>)
+            to watch ABR switch resolutions automatically!
+          </p>
+          <ul id="eventLog" class="event-log"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/player.js"></script>
+  </body>
+</html>
